@@ -125,15 +125,6 @@ export const Header: React.FC<HeaderProps> = ({ onOpenQuoteModal }) => {
               Home
             </Link>
 
-            <Link 
-              to="/about" 
-              className={`px-3 py-1.5 rounded-md transition-colors whitespace-nowrap ${
-                isActive('/about') ? 'text-[#F4510B] font-semibold' : 'hover:text-[#F4510B]'
-              }`}
-            >
-              About Us
-            </Link>
-
             {/* Services Dropdown */}
             <div 
               className="relative group"
@@ -280,51 +271,6 @@ export const Header: React.FC<HeaderProps> = ({ onOpenQuoteModal }) => {
             </div>
 
             <Link 
-              to="/clients" 
-              className={`px-3 py-1.5 rounded-md transition-colors whitespace-nowrap ${
-                isActive('/clients') ? 'text-[#F4510B] font-semibold' : 'hover:text-[#F4510B]'
-              }`}
-            >
-              Clients
-            </Link>
-
-            <Link 
-              to="/projects" 
-              className={`px-3 py-1.5 rounded-md transition-colors whitespace-nowrap ${
-                isActive('/projects') ? 'text-[#F4510B] font-semibold' : 'hover:text-[#F4510B]'
-              }`}
-            >
-              Projects
-            </Link>
-
-            <Link 
-              to="/why-choose-us" 
-              className={`px-3 py-1.5 rounded-md transition-colors whitespace-nowrap ${
-                isActive('/why-choose-us') ? 'text-[#F4510B] font-semibold' : 'hover:text-[#F4510B]'
-              }`}
-            >
-              Why Us
-            </Link>
-
-            <Link 
-              to="/brands" 
-              className={`px-3 py-1.5 rounded-md transition-colors whitespace-nowrap ${
-                isActive('/brands') ? 'text-[#F4510B] font-semibold' : 'hover:text-[#F4510B]'
-              }`}
-            >
-              Brands
-            </Link>
-
-            <Link 
-              to="/blog" 
-              className={`px-3 py-1.5 rounded-md transition-colors whitespace-nowrap ${
-                isActive('/blog') ? 'text-[#F4510B] font-semibold' : 'hover:text-[#F4510B]'
-              }`}
-            >
-              Blog
-            </Link>
-
-            <Link 
               to="/contact" 
               className={`px-3 py-1.5 rounded-md transition-colors whitespace-nowrap ${
                 isActive('/contact') ? 'text-[#F4510B] font-semibold' : 'hover:text-[#F4510B]'
@@ -384,13 +330,6 @@ export const Header: React.FC<HeaderProps> = ({ onOpenQuoteModal }) => {
                 className={`py-2.5 px-3 rounded-lg ${isActive('/') && location.pathname === '/' ? 'bg-[#F4510B]/10 text-[#F4510B] font-semibold' : 'hover:bg-neutral-50'}`}
               >
                 Home
-              </Link>
-              
-              <Link 
-                to="/about" 
-                className={`py-2.5 px-3 rounded-lg ${isActive('/about') ? 'bg-[#F4510B]/10 text-[#F4510B] font-semibold' : 'hover:bg-neutral-50'}`}
-              >
-                About Us
               </Link>
 
               {/* Mobile Services Accordion */}
@@ -475,45 +414,10 @@ export const Header: React.FC<HeaderProps> = ({ onOpenQuoteModal }) => {
               </div>
 
               <Link 
-                to="/clients" 
-                className={`py-2.5 px-3 rounded-lg ${isActive('/clients') ? 'bg-[#F4510B]/10 text-[#F4510B] font-semibold' : 'hover:bg-neutral-50'}`}
-              >
-                Our Valuable Clients (22+)
-              </Link>
-
-              <Link 
                 to="/testimonials" 
                 className={`py-2.5 px-3 rounded-lg ${isActive('/testimonials') ? 'bg-[#F4510B]/10 text-[#F4510B] font-semibold' : 'hover:bg-neutral-50'}`}
               >
                 Client Testimonials
-              </Link>
-
-              <Link 
-                to="/why-choose-us" 
-                className={`py-2.5 px-3 rounded-lg ${isActive('/why-choose-us') ? 'bg-[#F4510B]/10 text-[#F4510B] font-semibold' : 'hover:bg-neutral-50'}`}
-              >
-                Why Choose Us
-              </Link>
-
-              <Link 
-                to="/projects" 
-                className={`py-2.5 px-3 rounded-lg ${isActive('/projects') ? 'bg-[#F4510B]/10 text-[#F4510B] font-semibold' : 'hover:bg-neutral-50'}`}
-              >
-                Projects
-              </Link>
-
-              <Link 
-                to="/brands" 
-                className={`py-2.5 px-3 rounded-lg ${isActive('/brands') ? 'bg-[#F4510B]/10 text-[#F4510B] font-semibold' : 'hover:bg-neutral-50'}`}
-              >
-                Brands / Partners
-              </Link>
-
-              <Link 
-                to="/blog" 
-                className={`py-2.5 px-3 rounded-lg ${isActive('/blog') ? 'bg-[#F4510B]/10 text-[#F4510B] font-semibold' : 'hover:bg-neutral-50'}`}
-              >
-                Blog / News
               </Link>
 
               <Link 
