@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { Header } from './components/common/Header';
 import { Footer } from './components/common/Footer';
 import { QuoteModal } from './components/common/QuoteModal';
+import { GeminiChatbot } from './components/common/GeminiChatbot';
 import { HomePage } from './pages/HomePage';
 import { AboutPage } from './pages/AboutPage';
 import { ServicesPage } from './pages/ServicesPage';
@@ -88,6 +89,9 @@ export default function App() {
           onClose={() => setQuoteModalOpen(false)}
           defaultService={selectedServiceForQuote}
         />
+
+        {/* Floating Multi-Turn Technical AI Chatbot */}
+        <GeminiChatbot />
 
         {/* Floating Quick WhatsApp Action Button */}
         <aside 

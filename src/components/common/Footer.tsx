@@ -97,7 +97,7 @@ export const Footer: React.FC = () => {
                 </li>
                 <li>
                   <Link to="/clients" className="hover:text-white hover:translate-x-1 inline-block transition-all text-emerald-400 font-medium">
-                    Our Valuable Clients (17+)
+                    Our Valuable Clients (22+)
                   </Link>
                 </li>
                 <li>

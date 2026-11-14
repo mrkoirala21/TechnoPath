@@ -36,3 +36,29 @@
 ::-webkit-scrollbar-thumb:hover {
   background: #94A3B8;
 }
+
+/* Horizontal left-to-right infinite client marquee */
+@keyframes scroll-left-to-right {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+.animate-marquee-ltr {
+  animation: scroll-left-to-right 42s linear infinite;
+  will-change: transform;
+}
+
+.marquee-group:hover .animate-marquee-ltr,
+.marquee-paused .animate-marquee-ltr {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee-ltr {
+    animation-play-state: paused;
+  }
+}

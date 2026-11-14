@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { 
   ArrowRight, 
@@ -27,7 +27,9 @@ import {
   Calendar,
   Clock,
   CheckCircle,
-  Briefcase
+  Briefcase,
+  Pause,
+  Play
 } from 'lucide-react';
 import { 
   COMPANY_INFO, 
@@ -41,6 +43,7 @@ import {
   CLIENT_TESTIMONIALS
 } from '../data/companyData';
 import { StatsCounter } from '../components/home/StatsCounter';
+import { HomeFaqSection } from '../components/home/HomeFaqSection';
 import { ImageWithFallback } from '../components/common/ImageWithFallback';
 import { getClientLogo } from '../assets/clients';
 
@@ -49,6 +52,8 @@ interface HomePageProps {
 }
 
 export const HomePage: React.FC<HomePageProps> = ({ onOpenQuoteModal }) => {
+  const [isClientScrollPaused, setIsClientScrollPaused] = useState(false);
+
   const getServiceIcon = (iconName: string) => {
     switch (iconName) {
       case 'Server': return <Server className="w-5 h-5 text-[#F4510B]" />;
@@ -66,9 +71,6 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenQuoteModal }) => {
 
   // Top verified client testimonial for spotlight
   const spotlightTestimonial = CLIENT_TESTIMONIALS[0];
-
-  // Curated list of premier client logos for the home strip
-  const showcaseClients = PRECIOUS_CLIENTS.slice(0, 8);
 
   return (
     <div className="flex flex-col min-h-screen">
@@ -142,7 +144,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenQuoteModal }) => {
                   <div className="text-[11px] sm:text-xs text-neutral-400 mt-0.5">Emergency Support</div>
                 </div>
                 <div>
-                  <div className="text-xl sm:text-2xl font-black text-white tabular-nums">17+</div>
+                  <div className="text-xl sm:text-2xl font-black text-white tabular-nums">22+</div>
                   <div className="text-[11px] sm:text-xs text-neutral-400 mt-0.5">Valuable Clients</div>
                 </div>
               </div>
@@ -349,51 +351,100 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenQuoteModal }) => {
       </section>
 
       {/* =========================================================================
-          SECTION 05: PRECIOUS CLIENTS LOGO QUICK-STRIP (Brief info, full details on /clients)
+          SECTION 05: PRECIOUS CLIENTS COMPACT LEFT-TO-RIGHT MARQUEE
       ========================================================================= */}
-      <section className="py-16 bg-white border-b border-neutral-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <section className="py-8 sm:py-10 bg-white border-b border-neutral-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <span className="text-xs font-bold uppercase tracking-widest text-[#F4510B]">
+              <span className="text-[11px] font-bold uppercase tracking-widest text-[#F4510B]">
                 Our Valuable Clients
               </span>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-neutral-900 mt-1">
-                Trusted by 17+ Leading Institutions & Enterprises
+              <h2 className="text-lg sm:text-xl font-extrabold text-neutral-900 mt-0.5 text-balance">
+                Trusted by 22+ Leading Institutions & Enterprises
               </h2>
             </div>
-            <Link
-              to="/clients"
-              className="text-xs font-bold text-[#F4510B] hover:underline flex items-center gap-1.5 self-start sm:self-auto"
-            >
-              <span>View All 17+ Client Profiles & Details</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
+
+            <div className="flex items-center gap-3 self-start sm:self-auto">
+              <button
+                type="button"
+                onClick={() => setIsClientScrollPaused((prev) => !prev)}
+                className="px-2.5 py-1 rounded-lg border border-neutral-200 bg-neutral-50 hover:bg-neutral-100 text-neutral-700 text-xs font-semibold flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0"
+                aria-label={isClientScrollPaused ? 'Resume client scroll' : 'Pause client scroll'}
+              >
+                {isClientScrollPaused ? (
+                  <>
+                    <Play className="w-3 h-3 text-[#F4510B]" />
+                    <span>Resume</span>
+                  </>
+                ) : (
+                  <>
+                    <Pause className="w-3 h-3 text-neutral-500" />
+                    <span>Pause</span>
+                  </>
+                )}
+              </button>
+
+              <Link
+                to="/clients"
+                className="text-xs font-bold text-[#F4510B] hover:underline flex items-center gap-1 whitespace-nowrap shrink-0"
+              >
+                <span>View All Clients</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
           </div>
 
-          {/* Quick Client Logo Strip */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3">
-            {showcaseClients.map((client) => {
-              const logoSrc = getClientLogo(client.id);
-              return (
-                <Link
-                  key={client.id}
-                  to="/clients"
-                  className="group p-3 rounded-2xl bg-neutral-50 border border-neutral-200 hover:border-[#F4510B] hover:bg-white hover:shadow-md transition-all flex flex-col items-center justify-center text-center aspect-square"
-                  title={`${client.name} - ${client.sector}`}
+          {/* Compact Horizontal Left-to-Right Auto-Scrolling Marquee (Hover to pause) */}
+          <div
+            className={`relative overflow-hidden rounded-2xl bg-neutral-50/80 border border-neutral-200/80 py-3 px-2 marquee-group ${
+              isClientScrollPaused ? 'marquee-paused' : ''
+            }`}
+          >
+            {/* Left & Right Fade Masks */}
+            <div className="pointer-events-none absolute inset-y-0 left-0 w-10 sm:w-16 bg-gradient-to-r from-neutral-50 via-neutral-50/85 to-transparent z-10" />
+            <div className="pointer-events-none absolute inset-y-0 right-0 w-10 sm:w-16 bg-gradient-to-l from-neutral-50 via-neutral-50/85 to-transparent z-10" />
+
+            <div className="flex w-max animate-marquee-ltr">
+              {[0, 1].map((dupIdx) => (
+                <div
+                  key={dupIdx}
+                  aria-hidden={dupIdx === 1}
+                  className="flex shrink-0 items-center gap-3 pr-3"
                 >
-                  <img
-                    src={logoSrc}
-                    alt={client.name}
-                    className="w-12 h-12 object-contain group-hover:scale-105 transition-transform"
-                    loading="lazy"
-                  />
-                  <span className="text-[10px] font-bold text-neutral-700 group-hover:text-[#F4510B] transition-colors mt-2 line-clamp-1">
-                    {client.name.split(' ')[0]}
-                  </span>
-                </Link>
-              );
-            })}
+                  {PRECIOUS_CLIENTS.map((client) => {
+                    const logoSrc = getClientLogo(client.id);
+                    return (
+                      <Link
+                        key={`${dupIdx}-${client.id}`}
+                        to="/clients"
+                        tabIndex={dupIdx === 1 ? -1 : undefined}
+                        className="group px-3 py-2 rounded-xl bg-white border border-neutral-200 hover:border-[#F4510B] hover:shadow-sm transition-all flex items-center gap-2.5 w-56 sm:w-60 shrink-0"
+                        title={`${client.name} — ${client.sector}`}
+                      >
+                        <div className="w-10 h-10 rounded-lg bg-white border border-neutral-100 p-1 flex items-center justify-center shrink-0 overflow-hidden">
+                          <img
+                            src={logoSrc}
+                            alt={`${client.name} logo`}
+                            className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-200"
+                            loading="lazy"
+                            referrerPolicy="no-referrer"
+                          />
+                        </div>
+                        <div className="min-w-0 flex-1">
+                          <h3 className="text-xs font-bold text-neutral-900 group-hover:text-[#F4510B] transition-colors truncate">
+                            {client.name}
+                          </h3>
+                          <div className="text-[10px] text-neutral-500 truncate mt-0.5">
+                            {client.sector} · {client.location}
+                          </div>
+                        </div>
+                      </Link>
+                    );
+                  })}
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
@@ -585,6 +636,11 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenQuoteModal }) => {
           </div>
         </div>
       </section>
+
+      {/* =========================================================================
+          SECTION 08.5: IT INFRASTRUCTURE FAQ ACCORDION
+      ========================================================================= */}
+      <HomeFaqSection onOpenQuoteModal={onOpenQuoteModal} />
 
       {/* =========================================================================
           SECTION 09: FINAL CALL TO ACTION (CTA)

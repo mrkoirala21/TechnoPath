@@ -962,6 +962,56 @@ export const PRECIOUS_CLIENTS: ClientItem[] = [
     deployedSolution: 'Enterprise Academic Campus Backbone, VLAN Traffic Shaping & Digital Library Server',
     logoBadge: 'BIC',
     highlight: 'Bandwidth throttling preventing network congestion, multi-subnet isolation, and fast cloud LMS access'
+  },
+  {
+    id: 'serving-nation',
+    name: 'Serving Nation Enterprises',
+    sector: 'Financial & Corporate',
+    location: 'Nepal',
+    websiteUrl: 'https://www.servingnation.com.np/',
+    deployedSolution: 'Enterprise Network Infrastructure, Secure Cloud Systems & Digital Operations Platform',
+    logoBadge: 'SNE',
+    highlight: 'Resilient multi-department connectivity, managed security perimeter, and high-availability business systems'
+  },
+  {
+    id: 'secure-meditech',
+    name: 'Secure Meditech',
+    sector: 'Healthcare',
+    location: 'Nepal',
+    websiteUrl: 'https://www.securemeditech.com.np/',
+    deployedSolution: 'Medical Technology Network Infrastructure, Secured Endpoint Fleet & Cloud Data Backup',
+    logoBadge: 'SM',
+    highlight: 'Reliable healthcare technology operations, protected clinical integration endpoints, and continuous uptime'
+  },
+  {
+    id: 'secure-meditech-global',
+    name: 'Secure Meditech Global',
+    sector: 'Healthcare',
+    location: 'Global & Nepal',
+    websiteUrl: 'https://securemeditechglobal.com/',
+    deployedSolution: 'Global Healthcare IT Architecture, Encrypted VPN Connectivity & Redundant Server Hosting',
+    logoBadge: 'SMG',
+    highlight: 'Cross-border enterprise meditech collaboration, zero-trust firewall defense, and 99.98% availability'
+  },
+  {
+    id: 'nepal-wellhope',
+    name: 'Nepal Wellhope Agri Tech Pvt. Ltd.',
+    sector: 'Financial & Corporate',
+    location: 'Chitwan & Nepal',
+    websiteUrl: 'https://en.wellhope-ag.com/',
+    deployedSolution: 'Agri-Industrial Plant Networking, ERP Server Infrastructure & Perimeter Security',
+    logoBadge: 'NWAT',
+    highlight: 'Reliable feed mill and corporate LAN/WAN connectivity, production server uptime, and facility surveillance'
+  },
+  {
+    id: 'techbucket',
+    name: 'TechBucket',
+    sector: 'Hospitality & Commercial',
+    location: 'Nepal',
+    websiteUrl: 'https://www.techbucket.com.np/',
+    deployedSolution: 'E-Commerce Cloud Hosting Architecture, Network Optimization & Inventory Systems',
+    logoBadge: 'TB',
+    highlight: 'Fast digital storefront availability, redundant office networking, and reliable cloud backups'
   }
 ];
 

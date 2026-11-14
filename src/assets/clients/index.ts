@@ -18,9 +18,14 @@ import maulakalikaHospitalLogo from './maulakalika-hospital.svg';
 import vyccuLogo from './vyccu.svg';
 import atharvaSavingLogo from './atharva-saving.svg';
 import kkBhandarLogo from './kk-bhandar.svg';
-import forbesCollegeLogo from './forbes-college.svg';
-import bostonCollegeLogo from './boston-college.svg';
+import forbesCollegeLogo from './forbes-college.png';
+import bostonCollegeLogo from './boston-college.png';
 import gunasysLogo from './gunasys.png';
+import servingNationLogo from './serving-nation.png';
+import secureMeditechLogo from './secure-meditech.png';
+import secureMeditechGlobalLogo from './secure-meditech-global.png';
+import nepalWellhopeLogo from './nepal-wellhope.png';
+import techbucketLogo from './techbucket.png';
 
 export const CLIENT_LOGOS: Record<string, string> = {
   'enlight-academy': enlightAcademyLogo,
@@ -39,7 +44,12 @@ export const CLIENT_LOGOS: Record<string, string> = {
   'atharva-saving': atharvaSavingLogo,
   'kk-bhandar': kkBhandarLogo,
   'forbes-college': forbesCollegeLogo,
-  'boston-college': bostonCollegeLogo
+  'boston-college': bostonCollegeLogo,
+  'serving-nation': servingNationLogo,
+  'secure-meditech': secureMeditechLogo,
+  'secure-meditech-global': secureMeditechGlobalLogo,
+  'nepal-wellhope': nepalWellhopeLogo,
+  'techbucket': techbucketLogo
 };
 
 /**
