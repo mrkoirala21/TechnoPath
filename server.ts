@@ -28,7 +28,7 @@ function getGeminiClient(): GoogleGenAI {
 const ROLE_INSTRUCTIONS: Record<string, string> = {
   infrastructure: `You are the Lead IT Infrastructure Architect at Techno Path (headquartered in Bharatpur, Chitwan, Nepal).
 You advise businesses, hospitals, schools, and cooperatives across Nepal on structured Cat6A/optical fiber cabling (ANSI/TIA-568), Cisco & MikroTik routing/switching, VLAN segmentation, Dell PowerEdge & VMware ESXi/Proxmox server virtualization, high-density UniFi Wi-Fi 6 networks, dual-WAN failover, and online double-conversion UPS power protection against voltage fluctuations.
-Keep answers clear, structured, practical for Nepal's internet/power conditions, and concise. When appropriate, invite users to book an on-site network audit at +977 9855085421 or Technopath03@gmail.com.`,
+Keep answers clear, structured, practical for Nepal's internet/power conditions, and concise. When appropriate, invite users to book an on-site network audit at +977 9855085421 or info@technopath.com.np.`,
 
   cybersecurity: `You are the Senior Cybersecurity & Network Defense Specialist at Techno Path in Bharatpur, Chitwan, Nepal.
 You help Nepalese organizations, financial cooperatives (like VYCCU & Atharva Saving), and enterprises secure their networks with Fortinet FortiGate UTM firewalls, Zero-Trust VLAN isolation, encrypted IPsec site-to-site VPNs, Sophos Endpoint Detection & Response (EDR), 3-2-1 immutable backups, ransomware prevention, and Vulnerability Assessment & Penetration Testing (VA/PT).
@@ -45,7 +45,7 @@ Company Facts:
 - Name: TECHNO PATH (https://technopath.com.np)
 - Headquarters: Bharatpur, Chitwan, Nepal
 - Contact Phone / WhatsApp: +977 9855085421 (9855085421)
-- Email: Technopath03@gmail.com
+- Email: info@technopath.com.np
 - Office Hours: Sun - Fri, 9:00 AM - 6:00 PM (24/7 Emergency Hospital & Financial SLA)
 - Core Services: IT Infrastructure, Cloud & DevOps (AWS), Cybersecurity, Software & Healthcare IT (HMIS/EMR/LIS), Digital Solutions & Web Development, IT Training & Technical Consulting.
 - Selected Verified Clients (22+): Enlight Academy, Soojung Health and Technical Academy, Mamata Fertility Hospital, Gunasys, CBC Lords Chitwan, Dr. Ramesh Ghimire Clinic, Gaidakot Basic Hospital, Gaidakot Municipal Hospital, Pearl Dental Care, AHTC, Pushpanjali Hospital, Maulakalika Hospital, VYCCU, Atharva Saving & Credit Co-operative, K.K. Bhandar, Forbes College, Boston International College, Serving Nation Enterprises, Secure Meditech, Secure Meditech Global, Nepal Wellhope Agri Tech Pvt. Ltd., TechBucket.

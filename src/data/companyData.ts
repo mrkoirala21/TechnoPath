@@ -14,7 +14,7 @@ export const COMPANY_INFO = {
   description: 'Techno Path is a technology solutions company dedicated to helping organizations build reliable, secure, and scalable digital environments in Bharatpur, Chitwan, and across Nepal.',
   website: 'https://technopath.com.np',
   domain: 'technopath.com.np',
-  email: 'Technopath03@gmail.com',
+  email: 'info@technopath.com.np',
   phone: '9855085421',
   phoneDisplay: '+977 9855085421',
   phoneTel: '+9779855085421',
